@@ -19,13 +19,22 @@
 
 namespace sjtu {
 class int2048 {
-  // todo
+private:
+    std::vector<int> digits;  // Store digits in reverse order (least significant first)
+    bool negative;            // Sign flag
+    static const int BASE = 1000000000;  // 10^9 for efficient computation
+    static const int BASE_DIGITS = 9;    // Number of digits in BASE
+
 public:
-  // 构造函数
-  int2048();
-  int2048(long long);
-  int2048(const std::string &);
-  int2048(const int2048 &);
+    // Constructors
+    int2048();
+    int2048(long long);
+    int2048(const std::string &);
+    int2048(const int2048 &);
+
+    // Helper functions
+    void normalize();
+    int compare(const int2048 &) const;
 
   // 以下给定函数的形式参数类型仅供参考，可自行选择使用常量引用或者不使用引用
   // 如果需要，可以自行增加其他所需的函数
